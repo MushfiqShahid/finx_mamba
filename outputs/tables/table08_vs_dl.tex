@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Performance comparison with deep learning and state-space models.}
+\label{tab:vs_dl}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & mae & rmse & mape & smape & r2 & directional\_accuracy & mcc & sharpe \\
+\midrule
+MS-DGSTMamba & 0.0401 & 0.0459 & 1133.6554 & 148.8858 & -2.8598 & 0.5272 & 0.0000 & 0.5642 \\
+LSTM & 0.0201 & 0.0277 & 326.6754 & 134.9592 & -0.2256 & 0.5270 & -0.0036 & 0.5689 \\
+GRU & 0.0266 & 0.0345 & 610.9908 & 138.3385 & -0.9862 & 0.5253 & -0.0016 & 0.5706 \\
+BiLSTM & 0.0219 & 0.0295 & 427.8277 & 136.3378 & -0.4168 & 0.5296 & 0.0174 & 0.6194 \\
+Transformer & 0.0190 & 0.0267 & 266.1024 & 138.2171 & -0.1439 & 0.5272 & 0.0091 & 0.5419 \\
+Informer & 0.0237 & 0.0316 & 466.8438 & 144.6009 & -0.6115 & 0.5057 & -0.0043 & 0.2932 \\
+TFT & 0.0219 & 0.0293 & 457.5264 & 134.1860 & -0.4140 & 0.5272 & 0.0000 & 0.5642 \\
+N-HiTS & 0.0234 & 0.0311 & 509.9629 & 137.7106 & -0.6223 & 0.5277 & 0.0028 & 0.5868 \\
+\bottomrule
+\end{tabular}
+\end{table}

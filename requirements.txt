@@ -1,0 +1,37 @@
+# --- Core scientific stack ---
+numpy
+pandas
+scipy
+scikit-learn
+pyarrow
+
+# --- Technical indicators & regimes ---
+ta
+hmmlearn
+PyWavelets
+
+# --- Classical / ML / tree baselines ---
+statsmodels
+lightgbm
+xgboost
+
+# --- Explainability (novelty #4: dual-pathway XAI) ---
+shap
+captum
+
+# --- Visualization ---
+matplotlib
+seaborn
+networkx
+
+# --- Statistical tests ---
+scikit-posthocs
+
+# --- Utilities ---
+loguru
+pyyaml
+tqdm
+
+# --- Testing ---
+pytest
+

@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Hyperparameter configuration of MS-DGSTMamba.}
+\label{tab:hparams}
+\begin{tabular}{ll}
+\toprule
+ & Value \\
+Hyperparameter &  \\
+\midrule
+Hidden dim & 64 \\
+Graph hidden dim & 32 \\
+Attention heads & 4 \\
+Attention rank & 16 \\
+Wavelet & db4 (J=3) \\
+Mamba d\_state & 16 \\
+Mamba blocks & 2 \\
+Lookback & 60 \\
+Horizons & [1, 5, 10, 21] \\
+Optimizer & AdamW \\
+Learning rate & 0.0003 \\
+Weight decay & 0.0001 \\
+Batch size & 16 \\
+Max epochs & 150 \\
+Gradient clip & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}

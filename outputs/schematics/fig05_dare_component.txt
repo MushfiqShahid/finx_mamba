@@ -1,0 +1,77 @@
+================================================================================
+  FIGURE 5 — DARE: Dynamic Adjacency Re-Estimation
+  models/components/dare.py  |  DynamicAdjacencyReEstimation
+================================================================================
+
+  INPUTS
+  x            ∈  ℝ^(B × N × L × H)     temporal features  (H=128)
+  vol_features ∈  ℝ^(B × N × 5)         last 5 timesteps of realized vol (hv_30)
+
+  ─────────────────────────────────────────────────────────────────────────────
+
+  STEP 1 — Node representation (mean-pool over time)
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │   x_pool = x.mean(dim=L)    →   (B, N, H)                              │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │
+  STEP 2 — Volatility regime conditioning
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │   vol_features (B, N, 5)                                               │
+  │        └──► Linear(5→16) ──► ReLU   →   vol_emb (B, N, 16)            │
+  │                                                                         │
+  │   concat([x_pool, vol_emb])  →  (B, N, H+16)                          │
+  │        └──► Linear(H+16→H)  →  node_repr  (B, N, H)                   │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │  node_repr  (B, N, H)
+                                ▼
+  STEP 3 — Multi-head Low-rank Bilinear Attention  (4 heads, rank r=16)
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  For each head h = 1, 2, 3, 4:                                         │
+  │                                                                         │
+  │   Q_h = node_repr · W_q^h    →  (B, N, r=16)                          │
+  │   K_h = node_repr · W_k^h    →  (B, N, r=16)                          │
+  │                                                                         │
+  │   Score_h(i,j) = Q_h[i] · K_h[j]ᵀ / √r    →  (B, N, N)              │
+  │                                                                         │
+  │   A_h = Sparsemax( Score_h )                →  (B, N, N)              │
+  │          (sparse, interpretable; sum-to-1 per row)                     │
+  │                                                                         │
+  │   head_repr_h = A_h · (node_repr · head_proj_h)   →  (B, N, H_g=64)  │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │  4 × (B, N, H_g)
+                                ▼
+  STEP 4 — Multi-head fusion
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │   concat(head_repr_1 … head_repr_4)   →  (B, N, 4·H_g)               │
+  │        └──► Linear(4·H_g → H_g)      →  multi_repr  (B, N, H_g)      │
+  │                                                                         │
+  │   A_mean = mean(A_1 … A_4) over heads →  (B, N, N)   [stored for XAI] │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │
+  STEP 5 — Graph Message Passing  (2 layers)
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  node_h = x_pool     (B, N, H)                                         │
+  │                                                                         │
+  │  For layer l = 1, 2:                                                   │
+  │   msg_l = A_mean · (node_h · W_msg^l)   →  (B, N, H)                 │
+  │   node_h = LayerNorm( node_h + msg_l )   residual + norm               │
+  │                                                                         │
+  │   node_h  →  Dropout  →  Linear(H→H_g)  →  z_graph (B, N, H_g)      │
+  └────────────────────────────────────────────────────────────────────────┘
+
+  OUTPUTS
+  z_graph  ∈  ℝ^(B × N × H_g=64)      graph-aware node representation
+  A_mean   ∈  ℝ^(B × N × N)           dynamic adjacency matrix (for XAI)
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  Key design decisions                                                   │
+  │  • Adjacency is INPUT-DEPENDENT (recomputed each forward pass)         │
+  │  • Sparsemax → sparse graph (only strong edges retained)               │
+  │  • Low-rank bilinear (r=16 ≪ H=128) reduces O(N²H²) to O(N²r)        │
+  │  • Volatility conditioning allows regime-aware edge re-weighting       │
+  │  • A_mean stored in _attention_maps list for IG / rollout XAI          │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+  Tensor shapes:  B=batch  N=10  L=60  H=128  H_g=64  r=16
+================================================================================

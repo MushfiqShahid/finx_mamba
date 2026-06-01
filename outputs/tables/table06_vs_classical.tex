@@ -1,0 +1,13 @@
+\begin{table}[htbp]
+\centering
+\caption{Performance comparison with classical statistical models.}
+\label{tab:vs_classical}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & mae & rmse & mape & smape & r2 & directional\_accuracy & mcc & sharpe \\
+\midrule
+MS-DGSTMamba & 0.0401 & 0.0459 & 1133.6554 & 148.8858 & -2.8598 & 0.5272 & 0.0000 & 0.5642 \\
+ARIMA & 0.0175 & 0.0254 & 114.6601 & 176.1745 & -0.0084 & 0.5130 & 0.0088 & 0.3990 \\
+\bottomrule
+\end{tabular}
+\end{table}

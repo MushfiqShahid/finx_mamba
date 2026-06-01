@@ -1,0 +1,99 @@
+================================================================================
+  FIGURE 6 — Graph-Conditioned Mamba Block
+  models/components/mamba_block.py  |  ConditionedMambaBlock + SelectiveSSM
+================================================================================
+
+  INPUTS
+  x_wavelet  ∈  ℝ^(B × N × L × H)    wavelet features from WGMSP  (H=128)
+  z_graph    ∈  ℝ^(B × N × H_g)      graph node repr from DARE    (H_g=64)
+
+  ─────────────────────────────────────────────────────────────────────────────
+  CONDITIONED MAMBA BLOCK  (ConditionedMambaBlock)
+  ─────────────────────────────────────────────────────────────────────────────
+
+  STEP 1 — Graph context broadcast across time
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │   z_graph (B, N, H_g)                                                  │
+  │        └──► Linear(H_g → H)                                            │
+  │        └──► unsqueeze + expand over L                                  │
+  │        →   cond  ∈  ℝ^(B·N, L, H)     broadcast graph context         │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │
+  STEP 2 — Flatten stocks into batch for SSM
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │   x_wavelet (B, N, L, H)  →  reshape  →  (B·N, L, H)                  │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │  (B·N, L, H) + cond (B·N, L, H)
+                                ▼
+  ─────────────────────────────────────────────────────────────────────────────
+  SELECTIVE STATE-SPACE MODEL  (SelectiveSSM)   ×  num_blocks = 2
+  ─────────────────────────────────────────────────────────────────────────────
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                                                                         │
+  │   x (B·N, L, H)                                                        │
+  │        │                                                                │
+  │        └──► Linear(H → 2·d_inner)     d_inner = expand(2) × H = 256   │
+  │              │                                                          │
+  │        ┌─────┴─────┐                                                   │
+  │        │  x_sig    │  z (gate path)                                    │
+  │   (B·N,L,d_inner)  (B·N,L,d_inner)                                     │
+  │        │                                                                │
+  │        ▼                                                                │
+  │   Depthwise causal Conv1d(d_inner, kernel=4)  ──► SiLU activation      │
+  │        │                                                                │
+  │        ├──── graph cond injection ────────────────────────────────┐    │
+  │        │     cond  ──► cond_proj(H→d_inner)  ──► add to x_c       │    │
+  │        │◄───────────────────────────────────────────────────────────┘   │
+  │        │  x_feat (B·N, L, d_inner)                                     │
+  │        │                                                                │
+  │        ├──► x_proj(d_inner → 2·d_state)  ──► [B_mat | C_mat]          │
+  │        │                   B_mat, C_mat  ∈ ℝ^(B·N, L, d_state=16)     │
+  │        │                                                                │
+  │        └──► dt_proj(d_inner → d_inner)  ──► softplus  ──► Δt           │
+  │                            Δt  ∈ ℝ^(B·N, L, d_inner)                  │
+  │                                                                         │
+  │   State matrix:  A = -exp(A_log)   ∈ ℝ^(d_inner × d_state)   diagonal │
+  │                                                                         │
+  │   ZOH discretisation:                                                  │
+  │        dA = exp( Δt · A )           ∈ ℝ^(B·N, L, d_inner, d_state)    │
+  │        dB = Δt · B_mat              ∈ ℝ^(B·N, L, d_inner, d_state)    │
+  │                                                                         │
+  │   Recurrence (selective, input-dependent):                             │
+  │   ┌───────────────────────────────────────────────────────┐            │
+  │   │  h_0 = 0                                              │            │
+  │   │  for t = 1 … L:                                       │            │
+  │   │    h_t = dA_t ⊙ h_{t-1}  +  dB_t ⊙ x_feat_t        │  state     │
+  │   │    y_t = h_t · C_t  +  D ⊙ x_feat_t                 │  output    │
+  │   └───────────────────────────────────────────────────────┘            │
+  │                                                                         │
+  │   y  (B·N, L, d_inner)                                                 │
+  │        └──► y * SiLU(z)               gated output                    │
+  │        └──► out_proj(d_inner → H)     restore dimension                │
+  │        └──► Dropout                                                     │
+  │        └──► residual add:  out + x                                     │
+  │                                                                         │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │  (B·N, L, H)
+                                ▼
+  STEP 3 — Reshape back
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │   (B·N, L, H)  →  reshape  →  (B, N, L, H)                            │
+  └────────────────────────────────────────────────────────────────────────┘
+
+  OUTPUT
+  x_temporal  ∈  ℝ^(B × N × L × H)     graph-informed temporal sequences
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  Key design decisions                                                   │
+  │  • Graph conditioning enters via x_feat (parameter generator path)     │
+  │    → graph structure modulates WHICH input features drive state updates │
+  │  • Input-dependent B, C, Δt (selective): different stocks / timesteps  │
+  │    contribute differently to the hidden state                          │
+  │  • D skip connection preserves direct path (like attention residual)   │
+  │  • 2 stacked SSM blocks with LayerNorm between them                    │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+  Tensor shapes:  B=batch  N=10  L=60  H=128  H_g=64  d_inner=256  d_state=16
+================================================================================

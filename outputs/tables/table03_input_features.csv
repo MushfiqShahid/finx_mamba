@@ -1,0 +1,9 @@
+Group,Count,Features
+Price/OHLCV,15,"open, high, low, close, volume, sma_5, sma_10, sma_20, sma_50, sma_200, ema_12, ema_26, dema_20, tema_20, wma_20"
+Momentum,10,"rsi_14, macd_line, macd_signal, macd_histogram, stochastic_k, stochastic_d, williams_r, roc_12, cci_20, mfi_14"
+Volatility,8,"bb_upper, bb_middle, bb_lower, bb_width, atr_14, kc_upper, kc_lower, hv_30"
+Volume,5,"obv, vwap_20, adl, cmf_20, force_index_13"
+Pattern,5,"donchian_upper_20, donchian_lower_20, parabolic_sar, ichimoku_tenkan_9, ichimoku_kijun_26"
+Returns,4,"return_1d, return_5d, return_10d, log_return_1d"
+Cross-stock,9,"rolling_corr_index_30, relative_strength_30, beta_60, lead_lag_corr_1, lead_lag_corr_5, sector_relative_perf, dispersion_20, market_regime_indicator, hmm_regime_prob"
+Temporal/Regime,6,"dow_sin, dow_cos, month_sin, month_cos, quarter_indicator, hmm_regime_prob"

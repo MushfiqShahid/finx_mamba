@@ -1,0 +1,5 @@
+Condition,Value
+rmse_high_volatility,0.05133
+da_high_volatility,0.51132
+rmse_normal,0.04416
+da_normal,0.53186

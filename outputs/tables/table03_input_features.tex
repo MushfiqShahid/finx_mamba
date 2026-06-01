@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Input features and technical indicators (67 total).}
+\label{tab:features}
+\begin{tabular}{lrl}
+\toprule
+ & Count & Features \\
+Group &  &  \\
+\midrule
+Price/OHLCV & 15 & open, high, low, close, volume, sma\_5, sma\_10, sma\_20, sma\_50, sma\_200, ema\_12, ema\_26, dema\_20, tema\_20, wma\_20 \\
+Momentum & 10 & rsi\_14, macd\_line, macd\_signal, macd\_histogram, stochastic\_k, stochastic\_d, williams\_r, roc\_12, cci\_20, mfi\_14 \\
+Volatility & 8 & bb\_upper, bb\_middle, bb\_lower, bb\_width, atr\_14, kc\_upper, kc\_lower, hv\_30 \\
+Volume & 5 & obv, vwap\_20, adl, cmf\_20, force\_index\_13 \\
+Pattern & 5 & donchian\_upper\_20, donchian\_lower\_20, parabolic\_sar, ichimoku\_tenkan\_9, ichimoku\_kijun\_26 \\
+Returns & 4 & return\_1d, return\_5d, return\_10d, log\_return\_1d \\
+Cross-stock & 9 & rolling\_corr\_index\_30, relative\_strength\_30, beta\_60, lead\_lag\_corr\_1, lead\_lag\_corr\_5, sector\_relative\_perf, dispersion\_20, market\_regime\_indicator, hmm\_regime\_prob \\
+Temporal/Regime & 6 & dow\_sin, dow\_cos, month\_sin, month\_cos, quarter\_indicator, hmm\_regime\_prob \\
+\bottomrule
+\end{tabular}
+\end{table}

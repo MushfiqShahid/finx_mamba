@@ -1,0 +1,343 @@
+baselines:
+  arima:
+    max_d: 2
+    max_p: 5
+    max_q: 5
+  bilstm:
+    bidirectional: true
+    dropout: 0.2
+    hidden: 64
+    num_layers: 2
+  gru:
+    dropout: 0.2
+    hidden: 128
+    num_layers: 2
+  informer:
+    d_layers: 1
+    d_model: 128
+    e_layers: 2
+    factor: 5
+    n_heads: 8
+  lgbm:
+    early_stop: 50
+    lr: 0.05
+    n_estimators: 500
+    num_leaves: 63
+  lstm:
+    bidirectional: false
+    dropout: 0.2
+    hidden: 128
+    num_layers: 2
+  nhits:
+    blocks:
+    - 1
+    - 1
+    - 1
+    mlp_units:
+    - - 512
+      - 512
+    - - 512
+      - 512
+    - - 512
+      - 512
+    stacks: 3
+  tft:
+    attention_head_size: 4
+    dropout: 0.1
+    hidden_size: 128
+  transformer:
+    d_model: 128
+    dim_ff: 512
+    dropout: 0.1
+    nhead: 8
+    num_layers: 4
+  xgboost:
+    lr: 0.05
+    max_depth: 8
+    n_estimators: 500
+data:
+  csv_format:
+    date_format: '%m/%d/%Y'
+    price_prefix: $
+    volume_separator: ','
+  data_dir: data
+  horizons:
+  - 1
+  - 5
+  - 10
+  - 21
+  lookback: 24
+  min_stock_coverage: 0.5
+  num_features: 67
+  num_stocks: 10
+  outlier_iqr_multiplier: 3.0
+  outlier_zscore_threshold: 4.0
+  processed_dir: processed_data
+  rolling_window_z: 60
+  test_ratio: 0.2
+  train_ratio: 0.7
+  val_ratio: 0.1
+  warmup_drop_rows: 200
+  winsorize_lower: 0.005
+  winsorize_upper: 0.995
+evaluation:
+  metrics:
+    directional:
+    - directional_accuracy
+    - mcc
+    financial:
+    - sharpe
+    - max_drawdown
+    - annualized_return
+    - calmar
+    regression:
+    - mae
+    - rmse
+    - mape
+    - smape
+    - r2
+    - theils_u
+  rolling_metric_window: 60
+  statistical_tests:
+    alpha: 0.05
+    bonferroni: true
+    diebold_mariano: true
+    friedman_nemenyi: true
+    wilcoxon: true
+explainability:
+  attention_rollout:
+    include_residual: true
+  integrated_gradients:
+    baseline: zeros
+    n_steps: 50
+  shap:
+    background_samples: 50
+    explainer: GradientExplainer
+    test_samples: 100
+features:
+  hmm:
+    covariance_type: full
+    n_components: 3
+    n_iter: 200
+  scaling:
+    bounded_oscillators: minmax_neg1_1
+    cross_stock: standard
+    price_features: robust_after_logret
+    regime: none
+    temporal_cyclical: none
+    unbounded_oscillators: standard
+    volume_features: robust_after_log1p
+  total_features: 67
+  windows:
+    adl: null
+    atr: 14
+    beta: 60
+    bollinger:
+    - 20
+    - 2
+    cci: 20
+    cmf: 20
+    correlation: 30
+    dispersion: 20
+    donchian: 20
+    ema:
+    - 12
+    - 26
+    force_index: 13
+    hv: 30
+    ichimoku:
+    - 9
+    - 26
+    keltner: 20
+    lead_lag:
+    - 1
+    - 5
+    macd:
+    - 12
+    - 26
+    - 9
+    mfi: 14
+    obv: null
+    regime_lookback: 252
+    relative_strength: 30
+    roc: 12
+    rsi: 14
+    sar:
+      max: 0.2
+      step: 0.02
+    sector_perf: 20
+    sma:
+    - 5
+    - 10
+    - 20
+    - 50
+    - 200
+    stochastic:
+    - 14
+    - 3
+    vwap: 20
+    williams_r: 14
+hardware:
+  cudnn_benchmark: false
+  cudnn_deterministic: true
+  device: cuda
+  num_workers: 2
+  pin_memory: true
+logging:
+  backend: loguru
+  level: INFO
+  log_file: results/logs/run.log
+  rotation: 100 MB
+model:
+  activations:
+    head: gelu
+  attention_rank: 16
+  dropout:
+    dare: 0.1
+    embedding: 0.1
+    fusion: 0.15
+    head: 0.1
+    mamba: 0.1
+    wgmsp: 0.1
+  graph_hidden_dim: 16
+  hidden_dim: 32
+  mamba:
+    d_conv: 4
+    d_model: 32
+    d_state: 16
+    expand: 2
+    num_blocks: 1
+  name: MSDGSTMambaXAI
+  num_attention_heads: 4
+  num_graph_layers: 2
+  wavelet:
+    levels: 2
+    mode: symmetric
+    type: db4
+paths:
+  checkpoints_dir: results/checkpoints
+  data_dir: data
+  figures_dir: results/figures
+  logs_dir: results/logs
+  processed_dir: processed_data
+  results_dir: results
+  tables_dir: results/tables
+project:
+  name: MS-DGSTMamba-XAI
+  num_seeds: 5
+  seed: 42
+  seeds:
+  - 42
+  - 123
+  - 456
+  - 789
+  - 2024
+  version: 1.0.0
+sequence:
+  horizons:
+  - 1
+  - 5
+  - 10
+  - 21
+  lookback: 24
+  step_size: 1
+split:
+  fold_test_size: 252
+  fold_train_extend: 252
+  fold_val_size: 126
+  num_folds: 5
+  strategy: rolling_window
+  test_ratio: 0.2
+  train_ratio: 0.7
+  val_ratio: 0.1
+stocks:
+  num_stocks: 10
+  tickers:
+  - nvidia
+  - apple
+  - microsoft
+  - amazon
+  - alphabet
+  - broadcom
+  - meta
+  - tesla
+  - netflix
+  - oracle
+training:
+  batch_size: 32
+  curriculum:
+    enabled: true
+    horizon_schedule:
+    - active_horizons:
+      - 1
+      epochs:
+      - 1
+      - 20
+    - active_horizons:
+      - 1
+      - 5
+      epochs:
+      - 21
+      - 40
+    - active_horizons:
+      - 1
+      - 5
+      - 10
+      epochs:
+      - 41
+      - 60
+    - active_horizons:
+      - 1
+      - 5
+      - 10
+      - 21
+      epochs:
+      - 61
+      - 150
+  device: cpu
+  early_stopping:
+    min_delta: 1.0e-05
+    mode: min
+    monitor: val_mae_h1
+    patience: 15
+  fallback_batch_size: 8
+  gradient_accumulation_steps: 2
+  gradient_clip: 1.0
+  loss:
+    directional_alpha: 5.0
+    huber_delta: 1.0
+    lambda_directional: 0.3
+    lambda_huber: 1.0
+    lambda_rank: 0.2
+    lambda_sharpe: 0.1
+    sharpe_clamp:
+    - -2.0
+    - 2.0
+  max_epochs: 150
+  mixed_precision:
+    dtype: float16
+    enabled: false
+  num_workers: 2
+  optimizer:
+    betas:
+    - 0.9
+    - 0.999
+    eps: 1.0e-08
+    lr: 0.0003
+    name: AdamW
+    weight_decay: 0.0001
+  pin_memory: true
+  scheduler:
+    T_0: 10
+    T_mult: 2
+    eta_min: 1.0e-06
+    name: CosineAnnealingWarmRestarts
+  seed: 42
+visualization:
+  dpi: 300
+  font_family: serif
+  font_size: 11
+  formats:
+  - png
+  - pdf
+  palette: colorblind

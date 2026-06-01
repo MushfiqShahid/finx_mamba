@@ -1,0 +1,11 @@
+Proposed_vs,DM_pvalue,Wilcoxon_pvalue
+LSTM,0.0,0.0
+GRU,0.0,0.0
+BiLSTM,0.0,0.0
+Transformer,0.0,0.0
+Informer,0.0,0.0
+TFT,0.0,0.0
+N-HiTS,0.0,0.0
+LightGBM,0.0,0.0
+XGBoost,0.0,0.0
+ARIMA,0.0,0.0

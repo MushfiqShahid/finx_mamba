@@ -1,0 +1,16 @@
+Rank,Feature,Mean_abs_importance
+1,beta_60,0.000127
+2,return_5d,0.000126
+3,return_10d,0.000118
+4,atr_14,0.000115
+5,sma_50,0.000115
+6,hmm_regime_prob,0.000107
+7,macd_signal,0.000104
+8,lead_lag_corr_1,0.000104
+9,roc_12,0.000104
+10,cci_20,0.000102
+11,adl,1e-04
+12,macd_histogram,9.4e-05
+13,sma_200,9.4e-05
+14,return_1d,9.3e-05
+15,hv_30,9.3e-05

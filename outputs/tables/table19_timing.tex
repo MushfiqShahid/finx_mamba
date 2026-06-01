@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Model inference and training time comparison.}
+\label{tab:timing}
+\begin{tabular}{lrr}
+\toprule
+ & train\_time\_s & inference\_time\_s \\
+\midrule
+MS-DGSTMamba & 340.9400 & 0.9340 \\
+LSTM & 14.6600 & 0.1500 \\
+GRU & 19.5000 & 0.1530 \\
+BiLSTM & 15.9700 & 0.1480 \\
+Transformer & 65.9000 & 0.2130 \\
+Informer & 21.4000 & 0.1950 \\
+TFT & 45.3200 & 0.1800 \\
+N-HiTS & 23.0700 & 0.1530 \\
+\bottomrule
+\end{tabular}
+\end{table}

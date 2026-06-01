@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering
+\caption{Performance comparison with machine learning models.}
+\label{tab:vs_ml}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & mae & rmse & mape & smape & r2 & directional\_accuracy & mcc & sharpe \\
+\midrule
+MS-DGSTMamba & 0.0401 & 0.0459 & 1133.6554 & 148.8858 & -2.8598 & 0.5272 & 0.0000 & 0.5642 \\
+LightGBM & 0.0175 & 0.0252 & 115.7107 & 171.0672 & 0.0051 & 0.5317 & 0.0331 & 0.9455 \\
+XGBoost & 0.0206 & 0.0287 & 309.5264 & 149.6878 & -0.3511 & 0.5095 & 0.0242 & 0.7651 \\
+\bottomrule
+\end{tabular}
+\end{table}

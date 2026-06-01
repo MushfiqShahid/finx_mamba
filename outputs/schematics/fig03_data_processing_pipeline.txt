@@ -1,0 +1,89 @@
+================================================================================
+  FIGURE 3 — Data-Processing Pipeline
+  MS-DGSTMamba-XAI  |  10 NASDAQ Stocks  |  2016-06-01 to 2026-05-29
+================================================================================
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                        RAW DATA SOURCE                                  │
+  │          yfinance API  ·  10 NASDAQ tickers  ·  daily OHLCV             │
+  │         (AAPL, AMZN, GOOG, META, MSFT, NFLX, NVDA, ORCL, AVGO, TSLA)  │
+  └─────────────────────────┬───────────────────────────────────────────────┘
+                             │  (T_raw, N=10, 5 columns)
+                             ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                    ALIGNMENT  (preprocessing.py)                        │
+  │  • Union date range across all stocks                                   │
+  │  • Forward-fill missing trading days                                    │
+  │  • Align to 2,513 common trading days                                   │
+  └─────────────────────────┬───────────────────────────────────────────────┘
+                             │  (T=2513, N=10, OHLCV)
+                             ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │               FEATURE ENGINEERING  (feature_engineering.py)            │
+  │                                                                         │
+  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌────────────┐ │
+  │  │  Price-based │  │  Momentum    │  │  Volatility  │  │   Volume   │ │
+  │  │  log_ret_1d  │  │  RSI(14)     │  │  ATR(14)     │  │  vol_norm  │ │
+  │  │  log_ret_5d  │  │  MACD        │  │  BB_width    │  │  OBV_norm  │ │
+  │  │  log_ret_21d │  │  MACD_signal │  │  hv_30       │  │  VWAP_dev  │ │
+  │  │  price_norm  │  │  stoch_k     │  │  hv_60       │  │            │ │
+  │  └──────────────┘  └──────────────┘  └──────────────┘  └────────────┘ │
+  │                                                                         │
+  │  ┌──────────────────────────────┐  ┌──────────────────────────────┐    │
+  │  │  Trend / Moving Averages     │  │  Regime (HMM)                │    │
+  │  │  SMA_10, SMA_20, SMA_50      │  │  fit_hmm_regime()            │    │
+  │  │  EMA_12, EMA_26              │  │  2-state Gaussian HMM        │    │
+  │  │  price_to_sma20              │  │  regime_prob_high_vol         │    │
+  │  │  ADX(14), CCI(20)            │  │  (high-vol state identified) │    │
+  │  └──────────────────────────────┘  └──────────────────────────────┘    │
+  │                                                                         │
+  │                    67 features total per stock per day                  │
+  └─────────────────────────┬───────────────────────────────────────────────┘
+                             │  (T=2513, N=10, F=67)  RAW array
+                             ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                   CHRONOLOGICAL SPLIT  (data_loader.py)                 │
+  │                                                                         │
+  │   ├─────────── 70% Train ──────────┤── 10% Val ──┤──── 20% Test ────┤  │
+  │   │       T_train = 1,759          │  T_val = 251 │   T_test = 503   │  │
+  │   └───────────────────────────────────────────────────────────────────┘ │
+  │                    (no shuffling; strict time order)                     │
+  └─────────────────────────┬───────────────────────────────────────────────┘
+                             │
+                             ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │               TARGET COMPUTATION  (from RAW close prices)               │
+  │                                                                         │
+  │   y_{t,n,k} = Σ_{h=1}^{H_k} log( close_{t+h,n} / close_{t+h-1,n} )   │
+  │                                                                         │
+  │   Horizons:  H_1=1d   H_2=5d   H_3=10d   H_4=21d                      │
+  │   Shape:  (T, N=10, K=4)   computed BEFORE scaling                     │
+  └─────────────────────────┬───────────────────────────────────────────────┘
+                             │
+                             ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │               FEATURE SCALING  (MultiStockScaler)                       │
+  │                                                                         │
+  │   • Fit RobustScaler on TRAIN split only (no data leakage)              │
+  │   • 60 scalers: one per (feature, stock) pair                           │
+  │   • Transform: train + val + test                                       │
+  │   • Targets kept as raw log-returns (unscaled)                          │
+  └─────────────────────────┬───────────────────────────────────────────────┘
+                             │  (T, N, F=67) scaled features
+                             ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │               SLIDING-WINDOW DATASET  (MultiStockDataset)               │
+  │                                                                         │
+  │   Window:  x[t] = features[t : t+L]   shape (N, L=60, F=67)            │
+  │   Target:  y[t] = targets[t+L-1]      shape (N, K=4)                   │
+  │   Anchor:  close_raw[t+L-1]           shape (N,)  for price recovery    │
+  │                                                                         │
+  │   Dataset sizes:                                                        │
+  │     Train:  1,679 windows  (batch=32, shuffle=True,  drop_last=True)   │
+  │     Val:      171 windows  (batch=32, shuffle=False)                    │
+  │     Test:     423 windows  (batch=32, shuffle=False)                    │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+  Legend:  T=timesteps  N=stocks  F=features  L=lookback  K=horizons
+================================================================================

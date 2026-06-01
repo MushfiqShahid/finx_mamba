@@ -1,0 +1,97 @@
+================================================================================
+  FIGURE 7 — Multi-Horizon Output Head
+  models/components/output_heads.py  |  MultiHorizonOutputHeads
+  novel_architecture.py              |  Adaptive Cross-Component Gating + Heads
+================================================================================
+
+  ─────────────────────────────────────────────────────────────────────────────
+  STEP 1 — Adaptive Cross-Component Gating  (in MSDGSTMambaXAI.forward)
+  ─────────────────────────────────────────────────────────────────────────────
+
+  INPUTS
+  x_temporal  ∈  ℝ^(B × N × L × H)    from Mamba Block    (H=128)
+  z_graph     ∈  ℝ^(B × N × H_g=64)   from DARE
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │   temporal_repr = x_temporal[:, :, -1, :]    last timestep (B, N, H)  │
+  │                                                                         │
+  │   graph_repr = graph_repr_proj(z_graph)       Linear(H_g→H) (B, N, H) │
+  │                                                                         │
+  │   fusion_input = concat([temporal_repr, graph_repr])    (B, N, 2H)    │
+  │        └──► gate_proj: Linear(2H→H) ──► Sigmoid  ──► g  ∈ (0,1)^H    │
+  │                                                                         │
+  │   fused = g ⊙ temporal_repr  +  (1−g) ⊙ graph_repr      (B, N, H)    │
+  │                                                                         │
+  │   fused  →  LayerNorm  →  Dropout                        (B, N, H)    │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │  fused  ∈  ℝ^(B × N × H=128)
+                                ▼
+  ─────────────────────────────────────────────────────────────────────────────
+  STEP 2 — Parallel Horizon Heads  (MultiHorizonOutputHeads)
+  ─────────────────────────────────────────────────────────────────────────────
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                                                                         │
+  │                  fused  (B, N, H=128)                                  │
+  │                      │                                                  │
+  │         ┌────────────┼────────────┬────────────┐                       │
+  │         │            │            │            │                        │
+  │         ▼            ▼            ▼            ▼                        │
+  │   ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐                 │
+  │   │  Head h=1│ │  Head h=5│ │ Head h=10│ │ Head h=21│                 │
+  │   │  (1-day) │ │  (5-day) │ │ (10-day) │ │ (21-day) │                 │
+  │   ├──────────┤ ├──────────┤ ├──────────┤ ├──────────┤                 │
+  │   │Linear    │ │Linear    │ │Linear    │ │Linear    │                 │
+  │   │H → H/2  │ │H → H/2  │ │H → H/2  │ │H → H/2  │                 │
+  │   │(128→64) │ │(128→64) │ │(128→64) │ │(128→64) │                 │
+  │   │GELU     │ │GELU     │ │GELU     │ │GELU     │                 │
+  │   │Dropout  │ │Dropout  │ │Dropout  │ │Dropout  │                 │
+  │   │Linear   │ │Linear   │ │Linear   │ │Linear   │                 │
+  │   │H/2 → 1  │ │H/2 → 1  │ │H/2 → 1  │ │H/2 → 1  │                 │
+  │   └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘                 │
+  │        │             │             │             │                       │
+  │   (B,N,1)       (B,N,1)       (B,N,1)       (B,N,1)                   │
+  │        │             │             │             │                       │
+  │        └─────────────┴──── cat ────┴─────────────┘                    │
+  │                            dim=-1                                       │
+  │                              │                                          │
+  │                          (B, N, K=4)                                   │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │
+                                ▼
+  OUTPUT
+  predictions  ∈  ℝ^(B × N=10 × K=4)
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  Interpretation of outputs                                              │
+  │                                                                         │
+  │  predictions[:, :, 0]  →  1-day  cumulative log-return forecast        │
+  │  predictions[:, :, 1]  →  5-day  cumulative log-return forecast        │
+  │  predictions[:, :, 2]  → 10-day  cumulative log-return forecast        │
+  │  predictions[:, :, 3]  → 21-day  cumulative log-return forecast        │
+  │                                                                         │
+  │  Price recovery:  P_{t+h} ≈ P_t · exp( predictions[:,:,k] )           │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+  ─────────────────────────────────────────────────────────────────────────────
+  CURRICULUM LEARNING SCHEDULE  (used during training)
+  ─────────────────────────────────────────────────────────────────────────────
+
+  ┌───────────────────────────────────────────────────────────────────────┐
+  │  Epochs   1–20:   train head h=1 only     (short-horizon warm-up)    │
+  │  Epochs  21–40:   train heads h=1,5       (add medium horizon)       │
+  │  Epochs  41–60:   train heads h=1,5,10    (add longer horizon)       │
+  │  Epochs  61–150:  train heads h=1,5,10,21 (full multi-horizon)       │
+  └───────────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  Key design decisions                                                   │
+  │  • Independent head per horizon → each learns its own prediction scale │
+  │  • Gating before heads: dynamic balance of temporal vs graph signals   │
+  │  • GELU activation: smooth gradients, better than ReLU for regression  │
+  │  • Curriculum: stabilises training; long horizons are noisier targets  │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+  Tensor shapes:  B=batch  N=10 stocks  H=128  H/2=64  K=4 horizons
+================================================================================

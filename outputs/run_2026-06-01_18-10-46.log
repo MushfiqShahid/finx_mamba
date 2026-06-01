@@ -1,0 +1,326 @@
+2026-06-01 18:10:46 | INFO     | utils.logging_utils:setup_logging:41 | Logging initialized. Log file: outputs/run_2026-06-01_18-10-46.log
+2026-06-01 18:10:46 | INFO     | __main__:main:382 | CUDA available: NVIDIA GeForce RTX 3060 (11.6 GB VRAM) — using GPU.
+2026-06-01 18:10:46 | INFO     | __main__:main:415 | ===== PAPER PIPELINE (proposed + baselines + ablations + figures + tables) =====
+2026-06-01 18:10:46 | INFO     | utils.preprocessing:align_stocks:103 | Union date range: 2016-06-01 00:00:00 – 2026-05-29 00:00:00, 2513 days
+2026-06-01 18:10:46 | INFO     | utils.preprocessing:align_stocks:133 | Aligned to 2513 common trading days
+2026-06-01 18:10:47 | INFO     | utils.feature_engineering:fit_hmm_regime:320 | HMM fitted. High-vol state: 2, variance: 0.000687
+2026-06-01 18:10:50 | INFO     | main:run_preprocess:90 | Processed 10 stocks → processed_data
+2026-06-01 18:10:50 | INFO     | main:run_preprocess:95 | Preprocessing complete.
+2026-06-01 18:10:50 | INFO     | utils.data_loader:fit:107 | MultiStockScaler fitted on 1759×10×67 data with 60 scalers.
+2026-06-01 18:10:50 | INFO     | utils.data_loader:build_dataloaders:361 | Dataset sizes — train: 1679, val: 171, test: 423
+2026-06-01 18:10:50 | INFO     | pipeline:run_paper:288 | === Training proposed MS-DGSTMamba ===
+2026-06-01 18:10:50 | INFO     | models.novel_architecture:build_model:331 | MS-DGSTMamba-XAI built: 193,511 trainable parameters
+2026-06-01 18:10:51 | INFO     | training.trainer:fit:224 | Starting training for up to 150 epochs on cuda
+2026-06-01 18:11:01 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.324229)
+2026-06-01 18:11:01 | INFO     | training.trainer:fit:252 | Epoch    1/150 | train_loss=0.52034 | val_loss=0.61792 | val_mae_h1=0.32423 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:11:11 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.159902)
+2026-06-01 18:11:21 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.124903)
+2026-06-01 18:11:30 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.099605)
+2026-06-01 18:11:40 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.085603)
+2026-06-01 18:11:50 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.081858)
+2026-06-01 18:12:00 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.079030)
+2026-06-01 18:12:09 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.078108)
+2026-06-01 18:12:19 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.075056)
+2026-06-01 18:12:29 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.074391)
+2026-06-01 18:12:29 | INFO     | training.trainer:fit:252 | Epoch   10/150 | train_loss=0.10782 | val_loss=0.37673 | val_mae_h1=0.07439 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:12:39 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.071231)
+2026-06-01 18:12:48 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.059599)
+2026-06-01 18:12:58 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.056006)
+2026-06-01 18:13:08 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.055267)
+2026-06-01 18:13:18 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.047684)
+2026-06-01 18:13:37 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.046698)
+2026-06-01 18:13:56 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.043787)
+2026-06-01 18:14:06 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/proposed_best.pt (value=0.040003)
+2026-06-01 18:14:06 | INFO     | training.trainer:fit:252 | Epoch   20/150 | train_loss=0.10219 | val_loss=0.36236 | val_mae_h1=0.04000 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 18:15:43 | INFO     | training.trainer:fit:252 | Epoch   30/150 | train_loss=0.12188 | val_loss=0.45093 | val_mae_h1=0.14842 | lr=3.00e-04 | active_horizons=[1, 5]
+2026-06-01 18:16:32 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 18:16:32 | INFO     | training.trainer:fit:246 | Early stopping at epoch 35
+2026-06-01 18:16:32 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.040003)
+2026-06-01 18:16:34 | INFO     | pipeline:run_paper:306 | === Training baseline: lstm ===
+2026-06-01 18:16:34 | INFO     | training.trainer:fit:224 | Starting training for up to 150 epochs on cuda
+2026-06-01 18:16:34 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_lstm_best.pt (value=0.040710)
+2026-06-01 18:16:34 | INFO     | training.trainer:fit:252 | Epoch    1/150 | train_loss=0.10719 | val_loss=0.10569 | val_mae_h1=0.04071 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:16:36 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_lstm_best.pt (value=0.033799)
+2026-06-01 18:16:36 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_lstm_best.pt (value=0.027068)
+2026-06-01 18:16:37 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_lstm_best.pt (value=0.023986)
+2026-06-01 18:16:37 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_lstm_best.pt (value=0.020166)
+2026-06-01 18:16:39 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_lstm_best.pt (value=0.017284)
+2026-06-01 18:16:40 | INFO     | training.trainer:fit:252 | Epoch   10/150 | train_loss=0.10058 | val_loss=0.14643 | val_mae_h1=0.01777 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:16:46 | INFO     | training.trainer:fit:252 | Epoch   20/150 | train_loss=0.10076 | val_loss=0.13999 | val_mae_h1=0.02197 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 18:16:48 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 18:16:48 | INFO     | training.trainer:fit:246 | Early stopping at epoch 23
+2026-06-01 18:16:48 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.017284)
+2026-06-01 18:16:48 | INFO     | pipeline:run_paper:306 | === Training baseline: gru ===
+2026-06-01 18:16:48 | INFO     | training.trainer:fit:224 | Starting training for up to 150 epochs on cuda
+2026-06-01 18:16:49 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_gru_best.pt (value=0.074031)
+2026-06-01 18:16:49 | INFO     | training.trainer:fit:252 | Epoch    1/150 | train_loss=0.13166 | val_loss=0.31052 | val_mae_h1=0.07403 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:16:50 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_gru_best.pt (value=0.064631)
+2026-06-01 18:16:50 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_gru_best.pt (value=0.045309)
+2026-06-01 18:16:51 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_gru_best.pt (value=0.028167)
+2026-06-01 18:16:53 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_gru_best.pt (value=0.026979)
+2026-06-01 18:16:54 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_gru_best.pt (value=0.025471)
+2026-06-01 18:16:54 | INFO     | training.trainer:fit:252 | Epoch   10/150 | train_loss=0.10089 | val_loss=0.32011 | val_mae_h1=0.02547 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:16:59 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_gru_best.pt (value=0.023114)
+2026-06-01 18:17:01 | INFO     | training.trainer:fit:252 | Epoch   20/150 | train_loss=0.10147 | val_loss=0.32053 | val_mae_h1=0.02602 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 18:17:07 | INFO     | training.trainer:fit:252 | Epoch   30/150 | train_loss=0.10151 | val_loss=0.28833 | val_mae_h1=0.02553 | lr=3.00e-04 | active_horizons=[1, 5]
+2026-06-01 18:17:08 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 18:17:08 | INFO     | training.trainer:fit:246 | Early stopping at epoch 32
+2026-06-01 18:17:08 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.023114)
+2026-06-01 18:17:08 | INFO     | pipeline:run_paper:306 | === Training baseline: bilstm ===
+2026-06-01 18:17:08 | INFO     | training.trainer:fit:224 | Starting training for up to 150 epochs on cuda
+2026-06-01 18:17:09 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_bilstm_best.pt (value=0.029074)
+2026-06-01 18:17:09 | INFO     | training.trainer:fit:252 | Epoch    1/150 | train_loss=0.10475 | val_loss=0.31260 | val_mae_h1=0.02907 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:17:12 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_bilstm_best.pt (value=0.028179)
+2026-06-01 18:17:12 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_bilstm_best.pt (value=0.027492)
+2026-06-01 18:17:13 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_bilstm_best.pt (value=0.019434)
+2026-06-01 18:17:16 | INFO     | training.trainer:fit:252 | Epoch   10/150 | train_loss=0.10072 | val_loss=0.31991 | val_mae_h1=0.02054 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:17:23 | INFO     | training.trainer:fit:252 | Epoch   20/150 | train_loss=0.10067 | val_loss=0.32483 | val_mae_h1=0.02245 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 18:17:24 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 18:17:24 | INFO     | training.trainer:fit:246 | Early stopping at epoch 22
+2026-06-01 18:17:24 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.019434)
+2026-06-01 18:17:24 | INFO     | pipeline:run_paper:306 | === Training baseline: transformer ===
+2026-06-01 18:17:24 | INFO     | training.trainer:fit:224 | Starting training for up to 150 epochs on cuda
+2026-06-01 18:17:26 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_transformer_best.pt (value=0.061864)
+2026-06-01 18:17:26 | INFO     | training.trainer:fit:252 | Epoch    1/150 | train_loss=0.23203 | val_loss=0.47081 | val_mae_h1=0.06186 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:17:28 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_transformer_best.pt (value=0.049403)
+2026-06-01 18:17:30 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_transformer_best.pt (value=0.041863)
+2026-06-01 18:17:37 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_transformer_best.pt (value=0.032315)
+2026-06-01 18:17:41 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_transformer_best.pt (value=0.026540)
+2026-06-01 18:17:43 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_transformer_best.pt (value=0.024411)
+2026-06-01 18:17:43 | INFO     | training.trainer:fit:252 | Epoch   10/150 | train_loss=0.10190 | val_loss=0.46352 | val_mae_h1=0.02441 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:17:47 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_transformer_best.pt (value=0.018800)
+2026-06-01 18:17:56 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_transformer_best.pt (value=0.018234)
+2026-06-01 18:18:00 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_transformer_best.pt (value=0.018051)
+2026-06-01 18:18:02 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_transformer_best.pt (value=0.016737)
+2026-06-01 18:18:02 | INFO     | training.trainer:fit:252 | Epoch   20/150 | train_loss=0.12400 | val_loss=0.42008 | val_mae_h1=0.01674 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 18:18:21 | INFO     | training.trainer:fit:252 | Epoch   30/150 | train_loss=0.10270 | val_loss=0.32869 | val_mae_h1=0.03072 | lr=3.00e-04 | active_horizons=[1, 5]
+2026-06-01 18:18:30 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 18:18:30 | INFO     | training.trainer:fit:246 | Early stopping at epoch 35
+2026-06-01 18:18:30 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.016737)
+2026-06-01 18:18:30 | INFO     | pipeline:run_paper:306 | === Training baseline: informer ===
+2026-06-01 18:18:30 | INFO     | training.trainer:fit:224 | Starting training for up to 150 epochs on cuda
+2026-06-01 18:18:31 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_informer_best.pt (value=0.139769)
+2026-06-01 18:18:31 | INFO     | training.trainer:fit:252 | Epoch    1/150 | train_loss=0.16450 | val_loss=0.40308 | val_mae_h1=0.13977 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:18:33 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_informer_best.pt (value=0.085118)
+2026-06-01 18:18:34 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_informer_best.pt (value=0.020179)
+2026-06-01 18:18:42 | INFO     | training.trainer:fit:252 | Epoch   10/150 | train_loss=0.10163 | val_loss=0.46682 | val_mae_h1=0.02533 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:18:52 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 18:18:52 | INFO     | training.trainer:fit:246 | Early stopping at epoch 18
+2026-06-01 18:18:52 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.020179)
+2026-06-01 18:18:52 | INFO     | pipeline:run_paper:306 | === Training baseline: tft ===
+2026-06-01 18:18:52 | INFO     | training.trainer:fit:224 | Starting training for up to 150 epochs on cuda
+2026-06-01 18:18:53 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_tft_best.pt (value=0.047345)
+2026-06-01 18:18:53 | INFO     | training.trainer:fit:252 | Epoch    1/150 | train_loss=0.16360 | val_loss=0.12332 | val_mae_h1=0.04735 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:18:57 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_tft_best.pt (value=0.040503)
+2026-06-01 18:18:59 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_tft_best.pt (value=0.021205)
+2026-06-01 18:19:04 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_tft_best.pt (value=0.020629)
+2026-06-01 18:19:05 | INFO     | training.trainer:fit:252 | Epoch   10/150 | train_loss=0.10118 | val_loss=0.23307 | val_mae_h1=0.02078 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:19:17 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_tft_best.pt (value=0.020625)
+2026-06-01 18:19:18 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_tft_best.pt (value=0.019370)
+2026-06-01 18:19:18 | INFO     | training.trainer:fit:252 | Epoch   20/150 | train_loss=0.10459 | val_loss=0.25766 | val_mae_h1=0.01937 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 18:19:31 | INFO     | training.trainer:fit:252 | Epoch   30/150 | train_loss=0.10151 | val_loss=0.22045 | val_mae_h1=0.02184 | lr=3.00e-04 | active_horizons=[1, 5]
+2026-06-01 18:19:37 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 18:19:37 | INFO     | training.trainer:fit:246 | Early stopping at epoch 35
+2026-06-01 18:19:37 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.019370)
+2026-06-01 18:19:37 | INFO     | pipeline:run_paper:306 | === Training baseline: nhits ===
+2026-06-01 18:19:37 | INFO     | training.trainer:fit:224 | Starting training for up to 150 epochs on cuda
+2026-06-01 18:19:38 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_nhits_best.pt (value=0.065059)
+2026-06-01 18:19:38 | INFO     | training.trainer:fit:252 | Epoch    1/150 | train_loss=0.16640 | val_loss=0.30075 | val_mae_h1=0.06506 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:19:41 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_nhits_best.pt (value=0.042216)
+2026-06-01 18:19:43 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_nhits_best.pt (value=0.037685)
+2026-06-01 18:19:44 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_nhits_best.pt (value=0.034185)
+2026-06-01 18:19:44 | INFO     | training.trainer:fit:252 | Epoch   10/150 | train_loss=0.10169 | val_loss=0.29971 | val_mae_h1=0.03418 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:19:47 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_nhits_best.pt (value=0.032362)
+2026-06-01 18:19:49 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_nhits_best.pt (value=0.026190)
+2026-06-01 18:19:50 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_nhits_best.pt (value=0.025111)
+2026-06-01 18:19:50 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/baseline_nhits_best.pt (value=0.019701)
+2026-06-01 18:19:51 | INFO     | training.trainer:fit:252 | Epoch   20/150 | train_loss=0.10097 | val_loss=0.33783 | val_mae_h1=0.02202 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 18:19:58 | INFO     | training.trainer:fit:252 | Epoch   30/150 | train_loss=0.10122 | val_loss=0.30720 | val_mae_h1=0.02109 | lr=3.00e-04 | active_horizons=[1, 5]
+2026-06-01 18:20:00 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 18:20:00 | INFO     | training.trainer:fit:246 | Early stopping at epoch 34
+2026-06-01 18:20:00 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.019701)
+2026-06-01 18:26:17 | INFO     | models.baselines.lgbm:fit:73 | LGBM: fitted 4 horizon models.
+2026-06-01 18:26:34 | INFO     | models.baselines.xgboost:fit:59 | XGBoost: fitted 4 horizon models.
+2026-06-01 18:28:09 | INFO     | models.baselines.arima:fit:77 | ARIMA: fitted 10 per-stock models.
+2026-06-01 18:47:11 | INFO     | pipeline:run_paper:370 | === Ablation variants ===
+2026-06-01 18:47:11 | INFO     | models.novel_architecture:build_model:331 | MS-DGSTMamba-XAI built: 193,511 trainable parameters
+2026-06-01 18:47:11 | INFO     | training.trainer:fit:224 | Starting training for up to 75 epochs on cuda
+2026-06-01 18:47:21 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.275810)
+2026-06-01 18:47:21 | INFO     | training.trainer:fit:252 | Epoch    1/75 | train_loss=0.55269 | val_loss=0.53723 | val_mae_h1=0.27581 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:47:31 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.214953)
+2026-06-01 18:47:40 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.138265)
+2026-06-01 18:47:50 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.104344)
+2026-06-01 18:48:00 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.100519)
+2026-06-01 18:48:10 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.092975)
+2026-06-01 18:48:20 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.088689)
+2026-06-01 18:48:30 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.082694)
+2026-06-01 18:48:39 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.081107)
+2026-06-01 18:48:49 | INFO     | training.trainer:fit:252 | Epoch   10/75 | train_loss=0.10876 | val_loss=0.64235 | val_mae_h1=0.08142 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:48:59 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.073928)
+2026-06-01 18:49:09 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.066151)
+2026-06-01 18:49:19 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.065694)
+2026-06-01 18:49:38 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.058287)
+2026-06-01 18:49:48 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.051150)
+2026-06-01 18:49:58 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.049988)
+2026-06-01 18:50:18 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_Full_best.pt (value=0.047340)
+2026-06-01 18:50:27 | INFO     | training.trainer:fit:252 | Epoch   20/75 | train_loss=0.10329 | val_loss=0.61880 | val_mae_h1=0.05191 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 18:52:06 | INFO     | training.trainer:fit:252 | Epoch   30/75 | train_loss=0.11532 | val_loss=0.54670 | val_mae_h1=0.12907 | lr=3.00e-04 | active_horizons=[1, 5]
+2026-06-01 18:52:45 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 18:52:45 | INFO     | training.trainer:fit:246 | Early stopping at epoch 34
+2026-06-01 18:52:45 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.047340)
+2026-06-01 18:52:46 | INFO     | models.novel_architecture:build_model:331 | MS-DGSTMamba-XAI built: 193,511 trainable parameters
+2026-06-01 18:52:46 | INFO     | training.trainer:fit:224 | Starting training for up to 75 epochs on cuda
+2026-06-01 18:52:52 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.209901)
+2026-06-01 18:52:52 | INFO     | training.trainer:fit:252 | Epoch    1/75 | train_loss=0.58563 | val_loss=1.67446 | val_mae_h1=0.20990 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:52:58 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.189015)
+2026-06-01 18:53:10 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.165032)
+2026-06-01 18:53:15 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.139376)
+2026-06-01 18:53:21 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.121721)
+2026-06-01 18:53:27 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.115802)
+2026-06-01 18:53:33 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.110967)
+2026-06-01 18:53:39 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.107966)
+2026-06-01 18:53:45 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.105190)
+2026-06-01 18:53:45 | INFO     | training.trainer:fit:252 | Epoch   10/75 | train_loss=0.11353 | val_loss=1.49943 | val_mae_h1=0.10519 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:53:51 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.097594)
+2026-06-01 18:53:57 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.085390)
+2026-06-01 18:54:03 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.078438)
+2026-06-01 18:54:09 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.067387)
+2026-06-01 18:54:15 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.061390)
+2026-06-01 18:54:26 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.058756)
+2026-06-01 18:54:32 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.055214)
+2026-06-01 18:54:38 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.054461)
+2026-06-01 18:54:44 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_WGMSP_best.pt (value=0.051248)
+2026-06-01 18:54:44 | INFO     | training.trainer:fit:252 | Epoch   20/75 | train_loss=0.10337 | val_loss=1.30000 | val_mae_h1=0.05125 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 18:55:43 | INFO     | training.trainer:fit:252 | Epoch   30/75 | train_loss=0.11527 | val_loss=0.82117 | val_mae_h1=0.11798 | lr=3.00e-04 | active_horizons=[1, 5]
+2026-06-01 18:56:13 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 18:56:13 | INFO     | training.trainer:fit:246 | Early stopping at epoch 35
+2026-06-01 18:56:13 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.051248)
+2026-06-01 18:56:13 | INFO     | models.novel_architecture:build_model:331 | MS-DGSTMamba-XAI built: 193,511 trainable parameters
+2026-06-01 18:56:13 | INFO     | training.trainer:fit:224 | Starting training for up to 75 epochs on cuda
+2026-06-01 18:56:23 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.263865)
+2026-06-01 18:56:23 | INFO     | training.trainer:fit:252 | Epoch    1/75 | train_loss=0.57576 | val_loss=0.97620 | val_mae_h1=0.26387 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 18:56:42 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.178628)
+2026-06-01 18:56:52 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.139627)
+2026-06-01 18:57:01 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.119506)
+2026-06-01 18:57:11 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.113831)
+2026-06-01 18:57:21 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.103191)
+2026-06-01 18:57:40 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.101846)
+2026-06-01 18:57:49 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.101815)
+2026-06-01 18:57:49 | INFO     | training.trainer:fit:252 | Epoch   10/75 | train_loss=0.11331 | val_loss=0.74611 | val_mae_h1=0.10181 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 18:57:59 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.081068)
+2026-06-01 18:58:09 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.076952)
+2026-06-01 18:58:18 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.072191)
+2026-06-01 18:58:28 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.066561)
+2026-06-01 18:58:38 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.063936)
+2026-06-01 18:58:57 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.056400)
+2026-06-01 18:59:16 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.052766)
+2026-06-01 18:59:26 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_DARE_best.pt (value=0.052758)
+2026-06-01 18:59:26 | INFO     | training.trainer:fit:252 | Epoch   20/75 | train_loss=0.10437 | val_loss=0.93828 | val_mae_h1=0.05276 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 19:01:02 | INFO     | training.trainer:fit:252 | Epoch   30/75 | train_loss=0.12255 | val_loss=0.72775 | val_mae_h1=0.13836 | lr=3.00e-04 | active_horizons=[1, 5]
+2026-06-01 19:01:40 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 19:01:40 | INFO     | training.trainer:fit:246 | Early stopping at epoch 34
+2026-06-01 19:01:40 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.052766)
+2026-06-01 19:01:41 | INFO     | models.novel_architecture:build_model:331 | MS-DGSTMamba-XAI built: 193,511 trainable parameters
+2026-06-01 19:01:41 | INFO     | training.trainer:fit:224 | Starting training for up to 75 epochs on cuda
+2026-06-01 19:01:46 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.208581)
+2026-06-01 19:01:46 | INFO     | training.trainer:fit:252 | Epoch    1/75 | train_loss=0.48766 | val_loss=0.70286 | val_mae_h1=0.20858 | lr=2.93e-04 | active_horizons=[1]
+2026-06-01 19:01:56 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.147307)
+2026-06-01 19:02:01 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.125376)
+2026-06-01 19:02:06 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.114954)
+2026-06-01 19:02:11 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.114950)
+2026-06-01 19:02:21 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.106696)
+2026-06-01 19:02:31 | INFO     | training.trainer:fit:252 | Epoch   10/75 | train_loss=0.11818 | val_loss=0.65022 | val_mae_h1=0.10711 | lr=3.00e-04 | active_horizons=[1]
+2026-06-01 19:02:36 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.101814)
+2026-06-01 19:02:41 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.087654)
+2026-06-01 19:02:51 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.077328)
+2026-06-01 19:03:01 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.076155)
+2026-06-01 19:03:06 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.070190)
+2026-06-01 19:03:10 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.069951)
+2026-06-01 19:03:15 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.066172)
+2026-06-01 19:03:20 | INFO     | training.callbacks:__call__:140 | Checkpoint saved: results/checkpoints/abl_wo_Mamba_best.pt (value=0.066147)
+2026-06-01 19:03:20 | INFO     | training.trainer:fit:252 | Epoch   20/75 | train_loss=0.10465 | val_loss=0.61705 | val_mae_h1=0.06615 | lr=1.50e-04 | active_horizons=[1]
+2026-06-01 19:04:10 | INFO     | training.trainer:fit:252 | Epoch   30/75 | train_loss=0.11950 | val_loss=0.40433 | val_mae_h1=0.15143 | lr=3.00e-04 | active_horizons=[1, 5]
+2026-06-01 19:04:35 | INFO     | training.callbacks:__call__:65 | EarlyStopping triggered after 15 epochs without improvement.
+2026-06-01 19:04:35 | INFO     | training.trainer:fit:246 | Early stopping at epoch 35
+2026-06-01 19:04:35 | INFO     | training.callbacks:restore_best_weights:73 | Restored best model weights (best value: 0.066147)
+2026-06-01 19:04:36 | INFO     | pipeline:run_paper:394 | === Evaluation & statistical tests ===
+2026-06-01 19:04:37 | INFO     | visualization.figures:_save:54 |   figure: fig01_architecture
+2026-06-01 19:04:37 | INFO     | visualization.figures:_save:54 |   figure: fig02_workflow
+2026-06-01 19:04:37 | INFO     | visualization.figures:_save:54 |   figure: fig09_closing_price_trends
+2026-06-01 19:04:38 | INFO     | visualization.figures:_save:54 |   figure: fig10_return_distributions
+2026-06-01 19:04:39 | INFO     | visualization.figures:_save:54 |   figure: fig11_price_correlation_heatmap
+2026-06-01 19:04:39 | INFO     | visualization.figures:_save:54 |   figure: fig15_market_regime
+2026-06-01 19:04:40 | INFO     | visualization.figures:_save:54 |   figure: fig12_indicator_correlation_heatmap
+2026-06-01 19:04:41 | INFO     | visualization.figures:_save:54 |   figure: fig13_dynamic_network
+2026-06-01 19:04:41 | INFO     | visualization.figures:_save:54 |   figure: fig16_actual_vs_pred_alphabet
+2026-06-01 19:04:41 | INFO     | visualization.figures:_save:54 |   figure: fig17_actual_vs_pred_amazon
+2026-06-01 19:04:41 | INFO     | visualization.figures:_save:54 |   figure: fig18_actual_vs_pred_apple
+2026-06-01 19:04:41 | INFO     | visualization.figures:_save:54 |   figure: fig19_actual_vs_pred_broadcom
+2026-06-01 19:04:42 | INFO     | visualization.figures:_save:54 |   figure: fig20_actual_vs_pred_meta
+2026-06-01 19:04:42 | INFO     | visualization.figures:_save:54 |   figure: fig21_actual_vs_pred_microsoft
+2026-06-01 19:04:42 | INFO     | visualization.figures:_save:54 |   figure: fig22_actual_vs_pred_netflix
+2026-06-01 19:04:42 | INFO     | visualization.figures:_save:54 |   figure: fig23_actual_vs_pred_nvidia
+2026-06-01 19:04:42 | INFO     | visualization.figures:_save:54 |   figure: fig24_actual_vs_pred_oracle
+2026-06-01 19:04:43 | INFO     | visualization.figures:_save:54 |   figure: fig25_actual_vs_pred_tesla
+2026-06-01 19:04:43 | INFO     | visualization.figures:_save:54 |   figure: fig26_overall_performance
+2026-06-01 19:04:43 | INFO     | visualization.figures:_save:54 |   figure: fig27_scatter
+2026-06-01 19:04:44 | INFO     | visualization.figures:_save:54 |   figure: fig28_residual_distribution
+2026-06-01 19:04:44 | INFO     | visualization.figures:_save:54 |   figure: fig29_residual_analysis
+2026-06-01 19:04:44 | INFO     | visualization.figures:_save:54 |   figure: fig44_walk_forward
+2026-06-01 19:04:44 | INFO     | visualization.figures:_save:54 |   figure: fig45_rolling_window
+2026-06-01 19:04:45 | INFO     | visualization.figures:_save:54 |   figure: fig79_uncertainty
+2026-06-01 19:04:45 | INFO     | visualization.figures:_save:54 |   figure: fig30_multi_horizon
+2026-06-01 19:04:45 | INFO     | visualization.figures:_save:54 |   figure: fig31_rmse_comparison
+2026-06-01 19:04:45 | INFO     | visualization.figures:_save:54 |   figure: fig32_mae_comparison
+2026-06-01 19:04:45 | INFO     | visualization.figures:_save:54 |   figure: fig33_mape_comparison
+2026-06-01 19:04:46 | INFO     | visualization.figures:_save:54 |   figure: fig34_r2_comparison
+2026-06-01 19:04:46 | INFO     | visualization.figures:_save:54 |   figure: fig35_da_comparison
+2026-06-01 19:04:46 | INFO     | visualization.figures:_save:54 |   figure: fig36_radar
+2026-06-01 19:04:46 | INFO     | visualization.figures:_save:54 |   figure: fig38_critical_difference
+2026-06-01 19:04:47 | INFO     | visualization.figures:_save:54 |   figure: fig37_company_heatmap
+2026-06-01 19:04:47 | INFO     | visualization.figures:_save:54 |   figure: fig39_ablation
+2026-06-01 19:04:47 | INFO     | visualization.figures:_save:54 |   figure: fig40_contribution_dynamic_graph
+2026-06-01 19:04:47 | INFO     | visualization.figures:_save:54 |   figure: fig41_contribution_multiscale
+2026-06-01 19:04:47 | INFO     | visualization.figures:_save:54 |   figure: fig42_contribution_mamba
+2026-06-01 19:04:47 | INFO     | visualization.figures:_save:54 |   figure: fig46_bull_market
+2026-06-01 19:04:47 | INFO     | visualization.figures:_save:54 |   figure: fig47_bear_market
+2026-06-01 19:04:48 | INFO     | visualization.figures:_save:54 |   figure: fig48_sideways_market
+2026-06-01 19:04:48 | INFO     | visualization.figures:_save:54 |   figure: fig49_high_volatility
+2026-06-01 19:04:48 | INFO     | visualization.figures:_save:54 |   figure: fig50_shap_global
+2026-06-01 19:04:48 | INFO     | visualization.figures:_save:54 |   figure: fig51_shap_summary
+2026-06-01 19:04:48 | INFO     | visualization.figures:_save:54 |   figure: fig64_interaction_heatmap
+2026-06-01 19:04:50 | INFO     | visualization.figures:_save:54 |   figure: fig61_tsne
+2026-06-01 19:04:50 | INFO     | visualization.figures:_save:54 |   figure: fig62_pca
+2026-06-01 19:04:50 | INFO     | visualization.figures:_save:54 |   figure: fig65_cumulative_return
+2026-06-01 19:04:50 | INFO     | visualization.figures:_save:54 |   figure: fig66_equity_curve
+2026-06-01 19:04:50 | INFO     | visualization.figures:_save:54 |   figure: fig67_drawdown
+2026-06-01 19:04:51 | INFO     | visualization.figures:_save:54 |   figure: fig72_return_distribution
+2026-06-01 19:04:51 | INFO     | visualization.figures:_save:54 |   figure: fig73_training_loss
+2026-06-01 19:04:51 | INFO     | visualization.figures:_save:54 |   figure: fig74_validation_loss
+2026-06-01 19:04:51 | INFO     | visualization.figures:_save:54 |   figure: fig77_overfitting
+2026-06-01 19:04:51 | INFO     | visualization.figures:generate_all_figures:817 | Generated 54 figures into outputs/figures (54 PNG total).
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table01_summary_statistics
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table02_company_descriptions
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table03_input_features
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table04_hyperparameters
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table05_complexity
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table19_timing
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table06_vs_classical
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table07_vs_ml
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table08_vs_dl
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table25_contributions
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table09_company_wise
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table10_multi_horizon
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table11_ablation
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table13_multiscale
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table14_mamba
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table12_dynamic_graph
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table16_significance
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table17_trading
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table18_risk_adjusted
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table20_shap_global
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table22_market_factors
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table23_market_regime
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:_save_table:39 |   table: table24_robustness
+2026-06-01 19:04:51 | INFO     | visualization.tables_paper:generate_all_tables:422 | Generated 23 tables into outputs/tables (23 CSV total).
+2026-06-01 19:04:51 | INFO     | pipeline:run_paper:478 | PAPER PIPELINE COMPLETE — 54 figures, 23 tables, 11 models.

@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Computational complexity and model size comparison.}
+\label{tab:complexity}
+\begin{tabular}{lll}
+\toprule
+ & parameters & complexity \\
+\midrule
+MS-DGSTMamba & 193511 & O(N\textasciicircum 2 + N*L) \\
+LSTM & 233476 & O(L) \\
+GRU & 175236 & O(L) \\
+BiLSTM & 167940 & O(L) \\
+Transformer & 827908 & O(L\textasciicircum 2) \\
+Informer & 405764 & O(L) \\
+TFT & 282759 & O(L) \\
+N-HiTS & 4101132 & O(L) \\
+LightGBM & n/a (GBDT) & O(trees) \\
+XGBoost & n/a (GBDT) & O(trees) \\
+ARIMA & n/a & O(p+q) \\
+\bottomrule
+\end{tabular}
+\end{table}

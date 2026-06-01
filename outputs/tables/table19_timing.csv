@@ -1,0 +1,9 @@
+,train_time_s,inference_time_s
+MS-DGSTMamba,340.94,0.934
+LSTM,14.66,0.15
+GRU,19.5,0.153
+BiLSTM,15.97,0.148
+Transformer,65.9,0.213
+Informer,21.4,0.195
+TFT,45.32,0.18
+N-HiTS,23.07,0.153

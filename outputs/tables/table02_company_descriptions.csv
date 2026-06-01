@@ -1,0 +1,11 @@
+Company,Sector,Avg_daily_volume_M,Ann_volatility_%,Market_beta
+Alphabet,Communication Services,33.78,29.06,0.813
+Amazon,Consumer Discretionary,70.76,32.38,0.923
+Apple,Information Technology,96.25,28.84,0.798
+Broadcom,Information Technology,27.2,39.14,1.051
+Meta,Communication Services,20.99,38.95,1.034
+Microsoft,Information Technology,27.48,27.0,0.807
+Netflix,Communication Services,69.12,42.18,0.996
+Nvidia,Information Technology,449.09,49.47,1.438
+Oracle,Information Technology,13.13,34.05,0.714
+Tesla,Consumer Discretionary,114.78,58.9,1.429

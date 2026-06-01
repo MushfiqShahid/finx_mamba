@@ -1,0 +1,3 @@
+,mae,rmse,r2,directional_accuracy
+Full,0.05044,0.05546,-4.68298,0.52722
+w/o WGMSP,0.04897,0.05466,-4.7181,0.52722

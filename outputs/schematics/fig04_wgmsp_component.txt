@@ -1,0 +1,76 @@
+================================================================================
+  FIGURE 4 — WGMSP: Wavelet-Gated Multi-Scale Pyramid
+  models/components/wgmsp.py  |  WaveletGatedMultiScalePyramid + DWT1D
+================================================================================
+
+  INPUT
+  x  ∈  ℝ^(B × N × L × H)       B=batch, N=10 stocks, L=60 timesteps, H=128
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                       Reshape for DWT                                   │
+  │         (B, N, L, H)  →  flatten B·N  →  (B·N, H, L)                  │
+  │         treat H channels independently (depthwise)                     │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │
+                                ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │               DWT1D — Multi-level Discrete Wavelet Transform            │
+  │                  Wavelet: db4  ·  Levels: J = 4                        │
+  │                                                                         │
+  │   Input signal (L=60)                                                   │
+  │        │                                                                │
+  │        ├──── Lo-pass filter (dec_lo) ──► Approx_1 (L/2)               │
+  │        └──── Hi-pass filter (dec_hi) ──► Detail_1 (L/2)               │
+  │                    │                                                    │
+  │                    ├──── Lo-pass ──► Approx_2 (L/4)                   │
+  │                    └──── Hi-pass ──► Detail_2 (L/4)                   │
+  │                               │                                        │
+  │                               ├──── Lo-pass ──► Approx_3 (L/8)       │
+  │                               └──── Hi-pass ──► Detail_3 (L/8)       │
+  │                                          │                             │
+  │                                          └──── Lo-pass ──► Approx_4   │
+  │                                               Hi-pass ──► Detail_4    │
+  │                                                                         │
+  │   Each (Approx_j, Detail_j) upsampled back to length L via             │
+  │   linear interpolation → (B·N, H, L)                                   │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │  4 scale pairs: (A_j, D_j)  j=1..4
+                                ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │               Per-Scale Projection + Gating  (×J levels)               │
+  │                                                                         │
+  │  For each level j = 1, 2, 3, 4:                                        │
+  │                                                                         │
+  │   A_j (B·N, H, L) ─┐                                                  │
+  │                      ├─ concat ──► (B·N, L, 2H) ──► Linear(2H→H)      │
+  │   D_j (B·N, H, L) ─┘                              ──► S_j  (B·N, L, H)│
+  │                                                                         │
+  │   Gate_j:  S_j.mean(dim=L)  ──► Linear(H→1) ──► Sigmoid  ──► g_j ∈ℝ │
+  │                                                                         │
+  │         g_1   g_2   g_3   g_4       (learned importance per scale)     │
+  └────────────────────────────┬────────────────────────────────────────────┘
+                                │
+                                ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                     Weighted Scale Fusion                               │
+  │                                                                         │
+  │   X_fused = Σ_{j=1}^{J}  g_j · S_j          (B·N, L, H)              │
+  │                                                                         │
+  │   LayerNorm  ──►  Dropout  ──►  Reshape  ──►  (B, N, L, H)            │
+  └────────────────────────────────────────────────────────────────────────┘
+
+  OUTPUT
+  x_wavelet  ∈  ℝ^(B × N × L × H)    same shape as input
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  Key design decisions                                                   │
+  │  • db4 (Daubechies-4) wavelets: smooth, 4-vanishing moments            │
+  │  • Reflect padding avoids boundary artefacts on short sequences        │
+  │  • Learnable gates g_j allow the model to suppress irrelevant scales   │
+  │  • All coefficients upsampled to L → temporal alignment is preserved   │
+  │  • Input residual NOT added (bypass controlled by use_wgmsp flag)      │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+  Tensor shapes:  B=batch  N=10  L=60  H=128  J=4 levels
+================================================================================

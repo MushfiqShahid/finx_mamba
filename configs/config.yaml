@@ -1,0 +1,236 @@
+# ============================================================
+# MS-DGSTMamba-XAI Configuration
+# ============================================================
+
+project:
+  name: "MS-DGSTMamba-XAI"
+  version: "1.0.0"
+  seed: 42
+  num_seeds: 5
+  seeds: [42, 123, 456, 789, 2024]
+
+paths:
+  data_dir: "data"
+  processed_dir: "processed_data"
+  results_dir: "results"
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  checkpoints_dir: "results/checkpoints"
+  logs_dir: "results/logs"
+
+stocks:
+  tickers: [nvidia, apple, microsoft, amazon, alphabet, broadcom, meta, tesla, netflix, oracle]
+  num_stocks: 10
+
+data:
+  csv_format:
+    date_format: "%m/%d/%Y"
+    price_prefix: "$"
+    volume_separator: ","
+  warmup_drop_rows: 200
+  outlier_iqr_multiplier: 3.0
+  outlier_zscore_threshold: 4.0
+  winsorize_lower: 0.005
+  winsorize_upper: 0.995
+  rolling_window_z: 60
+  min_stock_coverage: 0.5
+  # FIX: these keys were missing from data section, causing KeyErrors in train.py/main.py
+  data_dir: "data"
+  processed_dir: "processed_data"
+  num_stocks: 10
+  num_features: 67
+  lookback: 60
+  horizons: [1, 5, 10, 21]
+  train_ratio: 0.70
+  val_ratio: 0.10
+  test_ratio: 0.20
+
+features:
+  total_features: 67
+  windows:
+    sma: [5, 10, 20, 50, 200]
+    ema: [12, 26]
+    rsi: 14
+    macd: [12, 26, 9]
+    stochastic: [14, 3]
+    williams_r: 14
+    roc: 12
+    cci: 20
+    mfi: 14
+    bollinger: [20, 2]
+    atr: 14
+    keltner: 20
+    hv: 30
+    obv: null
+    vwap: 20
+    adl: null
+    cmf: 20
+    force_index: 13
+    donchian: 20
+    sar: {step: 0.02, max: 0.2}
+    ichimoku: [9, 26]
+    correlation: 30
+    relative_strength: 30
+    beta: 60
+    lead_lag: [1, 5]
+    sector_perf: 20
+    dispersion: 20
+    regime_lookback: 252
+  hmm:
+    n_components: 3
+    covariance_type: "full"
+    n_iter: 200
+  scaling:
+    price_features: "robust_after_logret"
+    volume_features: "robust_after_log1p"
+    bounded_oscillators: "minmax_neg1_1"
+    unbounded_oscillators: "standard"
+    cross_stock: "standard"
+    temporal_cyclical: "none"
+    regime: "none"
+
+sequence:
+  lookback: 60
+  horizons: [1, 5, 10, 21]
+  step_size: 1
+
+split:
+  strategy: "rolling_window"
+  train_ratio: 0.70
+  val_ratio: 0.10
+  test_ratio: 0.20
+  num_folds: 5
+  fold_train_extend: 252
+  fold_val_size: 126
+  fold_test_size: 252
+
+model:
+  name: "MSDGSTMambaXAI"
+  # FIX: reduced dims for RTX 3060 12 GB — original 128 hidden caused OOM with B*N=320 sequences
+  hidden_dim: 64
+  graph_hidden_dim: 32
+  num_attention_heads: 4
+  attention_rank: 16
+  num_graph_layers: 2
+  wavelet:
+    type: "db4"
+    levels: 3
+    mode: "symmetric"
+  mamba:
+    d_model: 64
+    d_state: 16
+    d_conv: 4
+    expand: 2
+    num_blocks: 2
+  dropout:
+    embedding: 0.1
+    wgmsp: 0.1
+    dare: 0.1
+    mamba: 0.1
+    fusion: 0.15
+    head: 0.1
+  activations:
+    head: "gelu"
+
+training:
+  # FIX: reduced batch_size to avoid OOM on 12 GB VRAM with full (B,N,L,F)=(32,10,60,67) tensors
+  batch_size: 16
+  fallback_batch_size: 8
+  gradient_accumulation_steps: 2   # effective batch = 16*2 = 32
+  max_epochs: 150
+  seed: 42
+  # FIX: added device / num_workers / pin_memory here so train.py can read them
+  device: "cuda"
+  num_workers: 2   # reduced from 4 — avoids RAM pressure on Windows/Linux with multi-stock data
+  pin_memory: true
+  optimizer:
+    name: "AdamW"
+    lr: 3.0e-4
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+    weight_decay: 1.0e-4
+  scheduler:
+    name: "CosineAnnealingWarmRestarts"
+    T_0: 10
+    T_mult: 2
+    eta_min: 1.0e-6
+  gradient_clip: 1.0
+  mixed_precision:
+    enabled: true
+    dtype: "float16"   # FIX: RTX 3060 supports fp16 natively; bfloat16 is Ampere-only on some ops
+  early_stopping:
+    monitor: "val_mae_h1"
+    patience: 15
+    min_delta: 1.0e-5
+    mode: "min"
+  curriculum:
+    enabled: true
+    horizon_schedule:
+      - {epochs: [1, 20], active_horizons: [1]}
+      - {epochs: [21, 40], active_horizons: [1, 5]}
+      - {epochs: [41, 60], active_horizons: [1, 5, 10]}
+      - {epochs: [61, 150], active_horizons: [1, 5, 10, 21]}
+  loss:
+    huber_delta: 1.0
+    directional_alpha: 5.0
+    lambda_huber: 1.0
+    lambda_directional: 0.3
+    lambda_rank: 0.2
+    lambda_sharpe: 0.1
+    sharpe_clamp: [-2.0, 2.0]
+
+evaluation:
+  metrics:
+    regression: [mae, rmse, mape, smape, r2, theils_u]
+    directional: [directional_accuracy, mcc]
+    financial: [sharpe, max_drawdown, annualized_return, calmar]
+  statistical_tests:
+    diebold_mariano: true
+    wilcoxon: true
+    friedman_nemenyi: true
+    alpha: 0.05
+    bonferroni: true
+  rolling_metric_window: 60
+
+explainability:
+  shap:
+    background_samples: 50     # FIX: reduced from 100 to avoid OOM
+    test_samples: 100          # FIX: reduced from 200
+    explainer: "GradientExplainer"
+  integrated_gradients:
+    n_steps: 50
+    baseline: "zeros"
+  attention_rollout:
+    include_residual: true
+
+visualization:
+  dpi: 300
+  formats: [png, pdf]
+  font_family: "serif"
+  font_size: 11
+  palette: "colorblind"
+
+baselines:
+  arima: {max_p: 5, max_q: 5, max_d: 2}
+  lstm: {hidden: 128, num_layers: 2, dropout: 0.2, bidirectional: false}
+  gru: {hidden: 128, num_layers: 2, dropout: 0.2}
+  bilstm: {hidden: 64, num_layers: 2, dropout: 0.2, bidirectional: true}
+  transformer: {d_model: 128, nhead: 8, num_layers: 4, dim_ff: 512, dropout: 0.1}
+  tft: {hidden_size: 128, attention_head_size: 4, dropout: 0.1}
+  informer: {d_model: 128, n_heads: 8, e_layers: 2, d_layers: 1, factor: 5}
+  lgbm: {num_leaves: 63, lr: 0.05, n_estimators: 500, early_stop: 50}
+  xgboost: {max_depth: 8, lr: 0.05, n_estimators: 500}
+  nhits: {stacks: 3, blocks: [1, 1, 1], mlp_units: [[512, 512], [512, 512], [512, 512]]}
+
+hardware:
+  device: "cuda"
+  num_workers: 2
+  pin_memory: true
+  cudnn_deterministic: true
+  cudnn_benchmark: false
+
+logging:
+  level: "INFO"
+  backend: "loguru"
+  log_file: "results/logs/run.log"
+  rotation: "100 MB"
