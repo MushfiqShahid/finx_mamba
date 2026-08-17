@@ -68,7 +68,9 @@ We present **MS-DGSTMamba-XAI**, a unified framework that addresses four long-st
 
 ---
 
-## Architecture Overview
+## Architecture Overview and View
+<img width="1536" height="1024" alt="yyyy" src="https://github.com/user-attachments/assets/18554672-088e-4cdc-94c9-e570b97b6813" />
+
 
 ```
 Input  (B, N, L, F)
